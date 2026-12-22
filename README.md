@@ -3,9 +3,9 @@
 **Qian Peng** · [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485) · Corresponding author · [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)  
 **Peiwei Wu** · [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)
 
-Preprint dated December 22, 2026 · Package version 1.0.0
+Preprint dated December 22, 2026 · Package version 1.1.0
 
-[Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
+[Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean 4 verification](LEAN4_VERIFICATION.md) · [Lean 4 archive](SublinearSteinitzLean_4K_verified.tar.gz) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json) · [License](LICENSE)
 
 ## Result
 
@@ -19,7 +19,16 @@ The constant is absolute and the bound is independent of length and multipliciti
 
 The upper bound is sublinear in $d$. A lower bound of order $\sqrt d$ holds even for sign vectors in every dimension. The sharp square-root estimate and an unrestricted sublinear bound for prescribed-order signed prefixes remain open.
 
-## Reproduce the checks
+## Formal verification in Lean 4
+
+All main theorems, lemmas, corollaries, and examples of Sections 1–6 (including Theorem 1, Theorem (I), Lemmas 2–7, Corollaries 8–9, and the two-sided Sylvester lower bound, with Lemma 2 proved from scratch rather than axiomatized; excluding only the optional second proof in Appendix A) are formally verified in Lean 4 (`4.35.0`, `12,332` lines across `13` files, `79` exported target declarations).
+
+- **Zero holes or extra axioms**: `0` `sorry`, `0` custom axioms, `0` `native_decide`; all `79` exported targets depend strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Specification firewall**: `24` native `rfl` primitive unfolding gates (plus `24` direct `isDefEq` headline bindings and `4` explicit `rfl` type-equality gates) lock all core definitions verbatim to raw Mathlib terms.
+- **Four independent kernels**: independently re-checked via `lake --wfail build` (`2,872` jobs, `0` warnings), `leanchecker`, `leanchecker-paranoid`, and Rust `nanoda_bin` (`47,182` declarations verified with `0` typechecker errors).
+- **Archive**: [`SublinearSteinitzLean_4K_verified.tar.gz`](SublinearSteinitzLean_4K_verified.tar.gz) (SHA-256 `99b1b6933728aed67fb564376aee31eab5910249d5724a9324594657e4f6f4a7`), including all Lean source files and complete verification logs. See [`LEAN4_VERIFICATION.md`](LEAN4_VERIFICATION.md) for the full target breakdown and local build commands.
+
+## Reproduce the finite checks
 
 From the directory containing these files, run
 
@@ -40,8 +49,6 @@ The program requires Python 3.8 or newer and only the standard library. It reads
 | Appendix A | All 216 triples of half-open intervals on four endpoints, four larger crossing families, both limits at window breakpoints, six additional schedules and selected candidate slots at multiplicities up to $2^{293}+1$. |
 
 The finite checks use a biased search for crossing witnesses and verify the returned signs on both orders. Some norm tests on small examples follow from the triangle inequality alone. The large crossing distinguishes the two constraints. The outer order on short compressed examples is found by subset dynamic programming, with a cap of 17 units. Very large multiplicities are tested through selected indices or exact formulas.
-
-The proofs in the manuscript establish continuous stationarity, the uniform probability estimates and the universal results for real inputs. The program supplies finite consistency and witness checks. It is neither a formal proof nor a general-purpose ordering algorithm.
 
 ## Build the manuscript
 

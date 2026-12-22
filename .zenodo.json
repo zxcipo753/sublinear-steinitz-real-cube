@@ -3,8 +3,10 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publisher": "Zenodo",
-  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "version": "1.1.0",
   "language": "eng",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -17,13 +19,15 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Every finite zero-sum family of real vectors in the d-dimensional unit cube [−1,1]<sup>d</sup> admits a permutation for which every partial sum has maximum norm at most C√d log<sup>3/2</sup>(ed), with an absolute constant C. This gives a sublinear bound for the Steinitz constant of the cube, uniform in the length, multiplicities and arithmetic of the input.</p><p>The proof signs vector-valued intervals of overlap w with discrepancy O(√w log<sup>3/2</sup>(2+d+w)), independently of the number of intervals. It uses this estimate to schedule arbitrary multiplicities of at most d+1 vectors. Sparse nonnegative dependencies among exact cluster means and last visits to unit cells reduce the remaining reordering problem to exp(O(d log(ed))) packet totals. The same interval estimate gives a prescribed-order signing bound for sequences with bounded overlap of open pairs.</p>",
+  "description": "<p>Every finite zero-sum family of real vectors in the d-dimensional unit cube [−1,1]<sup>d</sup> admits a permutation for which every partial sum has maximum norm at most C√d log<sup>3/2</sup>(ed), with an absolute constant C. This gives a sublinear bound for the Steinitz constant of the cube, uniform in the length, multiplicities, and arithmetic of the input.</p><p>The proof signs vector-valued intervals of overlap w with discrepancy O(√w log<sup>3/2</sup>(2+d+w)), independently of the number of intervals. It uses this estimate to schedule arbitrary multiplicities of at most d+1 vectors. Sparse nonnegative dependencies among exact cluster means and last visits to unit cells reduce the remaining reordering problem to exp(O(d log(ed))) packet totals. The same interval estimate gives a prescribed-order signing bound for sequences with bounded overlap of open pairs. All finite checks are reproduced by the accompanying zero-dependency Python verifier.</p><p><strong>Formal verification in Lean 4:</strong> All main theorems, lemmas, corollaries, and examples of Sections 1–6 (including Theorem 1, Theorem (I), Lemmas 2–7, Corollaries 8–9, and the two-sided Sylvester lower bound, with Lemma 2 proved from scratch rather than axiomatized; excluding only the optional second proof in Appendix A) are formally verified in Lean 4 (4.35.0, 12,332 lines across 13 files, 79 exported targets) with zero <code>sorry</code>, zero custom axioms, zero <code>native_decide</code>, standard axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, and 24 native <code>rfl</code> specification gates. The exported proof term is independently re-checked across all four kernels: <code>lake --wfail build</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, and Rust <code>nanoda_bin</code> (47,182 declarations verified with zero typechecker errors). The complete Lean 4 package and verification logs are archived in <code>SublinearSteinitzLean_4K_verified.tar.gz</code>.</p>",
   "keywords": [
     "Steinitz constant",
     "maximum norm",
     "vector balancing",
     "discrepancy theory",
     "signed series",
-    "intervals"
+    "intervals",
+    "Lean 4",
+    "formal verification"
   ]
 }
