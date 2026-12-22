@@ -1,0 +1,1260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.17in,top=1.05in,bottom=1.10in,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{193F57}
+\definecolor{lake}{HTML}{096966}
+\definecolor{rust}{HTML}{A44720}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=lake,urlcolor=lake,
+ pdftitle={A sublinear Steinitz bound for the real cube},
+ pdfauthor={Qian Peng and Peiwei Wu}]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\crefname{appendix}{Appendix}{Appendices}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{intervalthm}{Theorem (I)}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cube}{[-1,1]^d}
+\newcommand{\Sd}{S(\ell_\infty^d)}
+\newcommand{\Ed}{E(\ell_\infty^d)}
+\newcommand{\n}[1]{\lVert #1\rVert_\infty}
+\newcommand{\np}[1]{\lVert #1\rVert_p}
+\newcommand{\noo}[1]{\lVert #1\rVert_1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rad}{\sqrt d\,\log^{3/2}(ed)}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.06em:\kern.06em#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\powtwo}[1]{2^{\lceil\log_2(#1)\rceil}}
+\title{\bfseries A sublinear Steinitz bound for the real cube}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite zero-sum family in the real cube $\cube$ admits an ordering
+whose partial sums have maximum norm at most $C\rad$, with $C$ absolute.
+This gives, to our knowledge, the first sublinear bound for the Steinitz
+constant of the cube. For intervals of overlap $w$ carrying
+vectors in $\cube$, we obtain signing discrepancy
+\mbox{$O(\sqrt w\,\log^{3/2}(2+d+w))$} independently of their number. We use it to schedule arbitrary
+multiplicities of at most $d+1$ vectors. A decomposition of the exact
+means of small clusters then gives an ordering problem on at most
+$\exp(O(d\log(ed)))$ packet totals, even when a single packet has
+unbounded length. The conjectured $O(\sqrt d)$ bound and a sublinear
+bound for signed prefixes in unrestricted prescribed order remain open.
+\end{abstract}
+
+\section{Introduction}
+
+How far must a walk with prescribed steps stray from the origin if it
+has to return there, but its steps may be taken in any order?
+For the maximum norm the natural scale suggested by orthogonal sign
+vectors is $\sqrt d$. The general Steinitz lemma of Grinberg and
+Sevast'yanov~\cite{GS} gives radius $d$ for the unit ball of any
+$d$-dimensional normed space. We obtain the following bound for the cube.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for all integers $d,n\ge1$
+and all $v_1,\ldots,v_n\in\cube$ satisfying $\sum_{i=1}^n v_i=0$, there
+is a permutation $\pi$ of $\{1,\ldots,n\}$ for which
+\begin{equation}\label{eq:main}
+ \max_{0\le k\le n}\left\|\sum_{j=1}^k v_{\pi(j)}\right\|_\infty
+ \le C\rad .
+\end{equation}
+\end{theorem}
+
+The Steinitz constant $\Sd$ is the supremum, over these families, of
+the minimum of the left side of \eqref{eq:main}. In particular
+\[
+ c\sqrt d\ \le\ \Sd\ \le\ C\rad=o(d).
+\]
+The lower bound already holds in $\{-1,1\}^d$ for every $d$
+(see \cref{sec:signs}). There is no common-denominator hypothesis in
+\cref{thm:main}. Repetitions are allowed and copies keep their indices.
+We include empty prefixes throughout. We write $\log=\ln$, use $\log_2$
+for base two, and allow absolute constants denoted by $C$ to vary.
+
+\subsection{The role of the order}
+
+In the signed-series problem one keeps the given order. Its constant is
+\[
+ \Ed=\sup_{n\ge1}\ \sup_{v_1,\ldots,v_n\in\cube}\
+ \min_{\eps\in\{-1,1\}^n}\ \max_{0\le k\le n}
+ \left\|\sum_{i=1}^k\eps_i v_i\right\|_\infty .
+\]
+Here the total is arbitrary. The selection theorem of B\'ar\'any and
+Grinberg~\cite[Theorem 2]{BG}, applied to the pairs $\{v_i,-v_i\}$,
+gives a linear bound. B\'ar\'any's survey
+\cite[Theorems 5.1 and 7.1]{Bar} records the bound $2d-1$ for symmetric
+norms and Chobanyan's transference inequality $\Sd\le\Ed$~\cite{Ch}.
+Bansal and Nikolov~\cite[\S1.4, Problem 3]{BN} ask for tight bounds
+in terms of dimension and length for both problems, with conjectured
+dimension dependence $O(\sqrt d)$. We improve the linear bound for
+unsigned reordering. Our use of transference is confined to short
+lists and to the interiors of clusters.
+
+Several distinctions between these questions matter here. For Euclidean
+unit vectors, Banaszczyk's signed-series theorem~\cite{Ba} gives one
+signing of a list of length $n$ with all prefix maximum norms
+$O(\sqrt{\log(2dn)})$. For cube inputs this costs an extra $\sqrt d$.
+The Euclidean Steinitz--Bergstr\"om theorem of OpenAI
+\cite[Theorems 1.1 and 1.2]{Euclid} gives Euclidean radius $O(\sqrt d)$
+independently of length, both for signing and for zero-sum reordering.
+A cube vector can have Euclidean norm $\sqrt d$, and a Euclidean
+prefix can concentrate on a single coordinate. Thus direct conversion
+gives $O(d)$ in the cube, as in \cite[Corollary 6.1]{Euclid}.
+
+For Euclidean unit inputs the Koml\'os bound of Guo, Fang and Lu
+\cite[Theorem 1.1]{GFL} concerns the final signed sum. Hollom
+\cite[Theorem 1.1]{Hollom} obtains a single signing with terminal
+maximum norm at most $R$ and all Euclidean prefix norms at most
+$L\sqrt d$, for all $R,L$ above an absolute constant. Rescaling to
+the cube gives respective bounds $R\sqrt d$ and $Ld$. Kintali
+\cite[Theorem 3.1]{Kfixed} shows that for Euclidean unit inputs
+the least signed prefix maximum norm can grow without bound in
+prescribed order. If the signing and a permutation may be chosen
+together, he obtains a constant bound~\cite{Kfree}, in particular
+$42.75$ in \cite[Theorem 1.1]{Kstrong}. Such a choice does not
+control the unsigned sums in the selected order. For example, $N$ ones followed by $N$ minus ones, for even $N$,
+admit alternating signs with peak one although the unsigned peak is $N$.
+
+\subsection{Where length enters}
+
+Ambrus, B\'ar\'any and Grinberg~\cite[Lemma 4]{ABG} obtain radius $O(\sqrt d)$
+for lists of at most $5d$ cube vectors whose total has maximum norm
+$O(\sqrt d)$. For a much longer but still finite horizon $T$,
+we will use a signing estimate of order
+\begin{equation}\label{eq:horizon}
+ F_d(T)=\sqrt{d+\log(T+1)}\,\log\bigl(e+d+\log(T+1)\bigr).
+\end{equation}
+In particular $T\le\exp(O(d\log(ed)))$ suffices for the scale of
+\eqref{eq:main}. This estimate follows from Hmadi~\cite{Hmadi}.
+We include a direct proof in \cref{sec:tools}.
+
+On a grid $Q^{-1}\Z^d$, $Q$ a positive integer, a counting argument
+already reduces the problem to a finite horizon. Split the family into
+minimal nonempty zero-sum subfamilies. In any order of such a subfamily
+of size $m$, the first $m$ prefixes, starting with the empty prefix,
+are distinct. Otherwise the intervening steps sum to zero. In a
+radius-$d$ order there are at most $(2dQ+1)^d$ possible prefixes,
+in the spirit of the lattice counting arguments of Eisenbrand and
+Weismantel~\cite{EW}. Combining \eqref{eq:horizon} with transference
+on each subfamily and concatenating gives radius
+\[
+ O\!\left(\sqrt{d\log(2dQ)}\,\log\bigl(e+d\log(2dQ)\bigr)\right).
+\]
+This suffices for polynomial $Q$. For real inputs the minimal length
+can be arbitrarily large even in dimension two. Take $N$ copies of each
+of the two vectors
+\begin{equation}\label{eq:obstruction}
+ (1,-1/(2N)),\qquad (-1,-1/(2N)),
+ \qquad\text{and one copy of } (0,1).
+\end{equation}
+The first coordinate forces equal counts in any zero-sum subfamily,
+and the second then forces either the empty or the entire family.
+Alternating the two frequent types gives radius one.
+
+Even rounding with exact preservation of the total can lose control
+of the prefixes. Repeat \eqref{eq:obstruction} $m$ times with $N>8$.
+Mark $4m$ opposite-horizontal pairs, round their vertical entries to
+$-1/8$ and those of all unmarked pairs to zero. Leave the $m$ vertical
+unit vectors unchanged. In the rounded list read all unmarked pairs,
+then $m$ blocks of four marked pairs and one vertical vector each.
+The rounded peak is one. At the end of the unmarked pairs the original
+vertical coordinate is $-m(1-4/N)$. Thus even an optimal grid order
+can have unbounded cost on lifting.
+
+\subsection{Outline of the proof}
+
+We will shorten the list only after controlling the walk inside long
+pieces. The first step is the following discrepancy theorem. Intervals
+may have arbitrary endpoint conventions.
+
+\begin{intervalthm}
+Let $I_1,\ldots,I_M$ be intervals of the real line, let $u_i\in\cube$,
+and suppose every point belongs to at most $w$ intervals, where $w\ge1$
+is an integer. Put $D=\powtwo{2+d+w}$ and $\ell=\log D$.
+There are signs $\eps_1,\ldots,\eps_M$ such that
+\begin{equation}\tag{I}\label{eq:I}
+ \sup_{t\in\R}\left\|\sum_{i:\,t\in I_i}\eps_i u_i\right\|_\infty
+ \le 400\sqrt w\,\ell^{3/2}.
+\end{equation}
+\end{intervalthm}
+
+When the intervals share a cut, each active set is a prefix in one of
+two orders.
+We can keep the projection of both walks nearly nonpositive in any
+one prescribed direction while controlling all coordinates. In a
+recursive partition of the line the direction is supplied by the
+gradient of an earlier partial sum. A choice of pivots makes that
+sum constant on the current segment after only $O(\log(2w))$ levels.
+The total depth may be arbitrarily large. In the bound on the squared
+norm, one logarithm comes from controlling the coordinates at a
+crossing, one from smoothing the maximum norm and one from the
+number of recent levels.
+
+For the second step, give each copy of a vector two possible times
+$a<b$. The two choices differ on exactly $[a,b)$. By keeping the
+choices for successive copies of the same type disjoint, we pay for
+the number of types regardless of their multiplicities. Repeated
+halving of a finer set of choices yields a schedule that tracks the
+line from zero to the total. \Cref{sec:alternative} gives a second
+proof of this step.
+
+Finally, group nearby vectors and express the counts of their exact
+means as a sum of nonnegative dependencies, each involving at most
+$d+1$ types. After rounding the counts down, each dependency gives
+a walk close to a straight segment. Cut this walk at last visits
+to unit cells. The number of pieces is bounded by a cell count, and
+the two endpoints of each return determine how far the walk could
+have drifted inside it. Applying \eqref{eq:horizon} to the actual
+piece totals finishes the proof in a single expansion.
+
+\section{Two bounds for reordering}\label{sec:tools}
+
+\subsection{Sign splitting and floating variables}\label{sec:float}
+
+For a zero-sum list write $P_i$ for its prefixes and $Z_i$ for its
+signed prefixes under a given signing. Put $U=\max_i\n{P_i}$ and
+$V=\max_i\n{Z_i}$. Read the plus indices forwards, then the minus
+indices backwards. In the first part each prefix is $(P_i+Z_i)/2$
+for some $i$. In the second, the unused vectors are the minus indices
+of an original prefix, so the sum already read is $(Z_i-P_i)/2$.
+Thus the new radius satisfies
+\begin{equation}\label{eq:split}
+ U_{\rm new}\le (U+V)/2.
+\end{equation}
+In particular, if we start with an order of minimum radius $U_*$,
+then $U_*\le V$ for \emph{every} signing of that order. This is
+Chobanyan's argument~\cite{Ch}, in the form of \cite[Theorem 1.8]{BN}. Equivalently, if every order
+admits a signing of radius at most $B$, the operation strictly
+decreases the radius whenever it exceeds $B$. Finiteness of the set
+of orders ensures termination.
+
+We will use the elementary bound $2d\delta$ for zero-sum families
+with $\n{v_i}\le\delta$. To prove the corresponding signing bound,
+process the list in its given order, maintaining coefficients
+$x_i\in[-1,1]$ whose weighted sum of vectors is zero. Introduce each
+new vector with coefficient zero. Whenever the vectors with interior
+coefficients are dependent, move the coefficients along a nonzero
+dependence until one or more reach the boundary. Freeze all boundary
+coefficients permanently. Each move preserves the sum and reduces the
+number of free coefficients. At the end of each prefix the remaining
+free vectors are independent, so there are at most $d$ of them.
+
+Round the final free coefficients arbitrarily to signs. Relative to
+the time any particular prefix was processed, only its then free
+coefficients could have changed, each by at most two. Its final signed
+sum therefore has norm at most $2d\delta$. Apply \eqref{eq:split}.
+
+\subsection{A finite horizon}\label{sec:finite}
+
+\begin{lemma}\label{lem:finite}
+Every prescribed list of $T\ge1$ vectors in $\cube$ admits signs
+with maximum prefix norm at most $CF_d(T)$, with $F_d$ as in
+\eqref{eq:horizon}. A zero-sum list admits an unsigned ordering with
+the same bound.
+\end{lemma}
+
+For comparison, Hmadi~\cite[Theorem 1.1 and Corollary 3.6]{Hmadi}
+gives a randomized online signing for each fixed list of Euclidean
+unit-ball vectors of maximum norm at most $a^{-1/2}$, $a\ge1$.
+The probability that a prefix exceeds an absolute constant in maximum
+norm is at most $CT\exp(-ca/\log^2(ea))$. Take $u=\log(2T)$ and
+$a=\lceil C'(d+u\log^2(e+u))\rceil$. For large enough absolute $C'$
+the failure bound is less than one by the threshold in that theorem.
+Dividing the inputs by $\sqrt a$ meets both hypotheses and restoring
+scale gives $O(\sqrt a)=O(F_d(T))$.
+
+We give a self-contained proof using the Metropolis construction of
+Altschuler and Tikhomirov~\cite[\S2]{AT} and the three-way coupling
+of Aden-Ali~\cite[Lemma 6]{Aden}. The point of three copies is that
+each can stay put with substantial probability, while their combined
+increment is always one signed step on a suitable event.
+
+\begin{proof}
+Put $f(x)=\sum_{j=1}^d\cosh x_j$ and $Z_a=\int_{\R}e^{-a\cosh t}\,dt$.
+This integral is positive and finite for $a>0$, since
+$\cosh t\ge e^{|t|}/2$. The density $\rho(x)=Z_1^{-d}e^{-f(x)}$
+satisfies
+\[
+ \E_\rho e^{f(X)/2}=K^d,\qquad K=Z_{1/2}/Z_1.
+\]
+Take $B=2(d\log K+\log(6(T+1)))$. For the current vector $v$ put
+$h=v/(2\sqrt B)$. From $x$ the walk chooses a label $\eta\in\{1,-1,0\}$
+and moves to $x+\eta h$. The probabilities of labels $1,-1$ are
+\[
+ a_\pm(x)=\tfrac13\min\{1,\rho(x\pm h)/\rho(x)\},
+\]
+and the remaining probability goes to zero. The density of flow from
+$x$ to $x+h$ in either direction is $\min(\rho(x),\rho(x+h))/3$,
+so the walk preserves $\rho$. For $h=0$ the labels remain distinct.
+
+Call $x$ good if $f(x)\le B$. Since $\cosh u-1\le u^2$ for $|u|\le1$
+by the power series, a good state satisfies
+\[
+ f(x+h)+f(x-h)-2f(x)
+ =2\sum_j\cosh x_j(\cosh h_j-1)\le f(x)/(2B)\le\tfrac12.
+\]
+Hence $a_+(x)+a_-(x)\ge1/3$. Indeed, if neither ratio reaches one,
+their product is at least $e^{-1/2}$, so their sum is at least
+$2e^{-1/4}>1$.
+
+Start three copies with law $\rho$ each. Whenever all three states
+are good, couple their labels so that the sum of the labels is a
+sign. Each pair of probabilities $(a,b)=(a_+,a_-)$ belongs to the
+triangle with vertices
+\[
+ A=(1/3,0),\qquad B'=(0,1/3),\qquad C'=(1/3,1/3).
+\]
+The respective weights are $1-3b,1-3a,3(a+b)-1$. Independently
+choose a vertex for each copy using these weights, then use the
+following table. Choose one of the six positions uniformly and read
+the corresponding character in each string.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Vertices & Copy 1 & Copy 2 & Copy 3\\
+\midrule
+$AAA$       & \texttt{+00+00}&\texttt{0000++}&\texttt{0++000}\\
+$AAB'$      & \texttt{+00+00}&\texttt{0000++}&\texttt{0--000}\\
+$AAC'$      & \texttt{+00+00}&\texttt{000+0+}&\texttt{0-+-+0}\\
+$AB'C'$     & \texttt{+00+00}&\texttt{--0000}&\texttt{-0-0++}\\
+$AC'C'$     & \texttt{+00+00}&\texttt{--0+0+}&\texttt{-0+-+0}\\
+$C'C'C'$    & \texttt{+-0+-0}&\texttt{--00++}&\texttt{-+-0+0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Permuting copies and reversing all signs covers every vertex triple.
+The counts in each string give its marginal and the three labels at
+each position sum to $\pm1$. At any other triple of states use
+independent labels. Thus, conditional on the entire current triple,
+each copy has the required transition, even after a failure.
+
+Each one-time marginal is consequently $\rho$. By Markov's inequality
+the chance of any bad state at times $0,\ldots,T$ is at most
+$3(T+1)K^d e^{-B/2}=1/2$. Fix a path with no bad state. Every coordinate
+has magnitude at most $\log(2B)$. Writing $X_k^{(r)}$ for copy $r$
+at time $k$ and $\eps_i$ for the sum of the three labels at step $i$,
+we obtain
+\[
+ \sum_{i=1}^k\eps_i v_i
+ =2\sqrt B\sum_{r=1}^3(X_k^{(r)}-X_0^{(r)}).
+\]
+The maximum norm is at most $12\sqrt B\log(2B)\le CF_d(T)$.
+For reordering use \eqref{eq:split} in a minimizing order.
+\end{proof}
+
+\section{Signing intervals of bounded overlap}\label{sec:interval}
+
+We prove \eqref{eq:I}. Delete empty intervals, which may be signed
+arbitrarily. If $e_1<\cdots<e_s$ are the distinct finite endpoints,
+use as cuts all singleton atoms $\{e_i\}$, all open gaps
+$(e_i,e_{i+1})$ and the two exterior open rays. There are at most
+$2s+1$ regions, with just one if $s=0$. Membership is constant on
+each. Every interval is now a consecutive set in a finite chain.
+Its endpoints in this chain are its first and last \emph{included}
+cuts. In particular $[0,2]$ and $(0,2]$ have different first cuts.
+We work on the chain from now on, with $D$ and $\ell$ as in~\eqref{eq:I}.
+
+\subsection{One-sided scalar walks}
+
+At a common crossing we will ask a random signing to satisfy two
+one-sided constraints. We need their joint probability to exceed
+the chance of an unusually large coordinate. For this purpose we
+can afford a fixed power of $D$ in the probability estimate.
+
+\begin{lemma}\label{lem:survival}
+Let $0\le m\le D^4$ and $D^{-8}\le c_i\le1$ for $1\le i\le m$.
+For independent uniform signs $\eps_i$,
+\[
+ \Pr\left\{\sum_{i=1}^j\eps_i c_i\le0
+        \ \text{for every }1\le j\le m\right\}\ge D^{-C_0},
+ \qquad C_0=500.
+\]
+\end{lemma}
+
+\begin{proof}
+The empty case is immediate. Require the first sign to be negative.
+This gives a reserve $r=D^{-8}$, meaning that the current sum is at
+most $-r$. Starting at the next term take the shortest block of
+variance $V=\sum c_i^2\ge r^2/64$, if there is one. The terms of this
+block before its last term have total variance less than $r^2/64$.
+
+For independent centered increments of total variance $v$, the
+probability that some absolute partial sum exceeds $r$ is at most
+$v/r^2$. Indeed, conditional on the history at the first crossing,
+the expected final square is at least the square there, by independence
+and centering of the remaining increments. Apply this to the block
+without its last term. The probability that any proper prefix of the
+block has magnitude greater than $r$ is at most $1/64$.
+
+For the full block sum $Z$, expansion gives
+$\E Z^2=V$ and $\E Z^4=3V^2-2\sum c_i^4\le3V^2$. Consequently
+\[
+ \tfrac34 V\le\E[Z^2\one_{\{Z^2\ge V/4\}}]
+ \le\bigl(3V^2\Pr\{Z^2\ge V/4\}\bigr)^{1/2}.
+\]
+By symmetry $\Pr\{Z\le-\sqrt V/2\}\ge3/32$. Subtracting the
+proper-prefix failure probability leaves at least $5/64$. On this
+event every prefix is safe and the reserve increases by at least
+$r/16$. Replace $r$ by $17r/16$. If the remaining variance is
+insufficient for a full block, the same maximal inequality handles
+the whole tail with probability at least $63/64$.
+
+We update only the guaranteed reserve, so the blocks are deterministic
+and use disjoint signs. Each full block requires
+$r\le8\sqrt m\le8D^2$. Their number $b$ thus satisfies
+\[
+ b\le 1+\frac{\log(8D^{10})}{\log(17/16)}
+ \le 191\log D .
+\]
+Since $D\ge4$, multiplying the bounds gives
+$(63/128)(5/64)^b\ge D^{-500}$.
+\end{proof}
+
+\subsection{A common crossing}
+
+\begin{lemma}\label{lem:crossing}
+Let $1\le m\le D^4$ intervals contain one common cut. For every
+fixed $g\in\R^d$ with $\noo{g}\le1$ there is a signing such that,
+at every cut $t$ with $r$ active intervals, their signed sum $Y(t)$
+satisfies
+\begin{equation}\label{eq:cross}
+ \n{Y(t)}\le A\sqrt{r\ell},\qquad
+ \ip{g}{Y(t)}\le rD^{-8},\qquad A=48 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Reorient each vector so $c_i=\ip{g}{u_i}\ge0$, absorbing the change
+in its eventual sign. We have $c_i\le1$. To the left of the crossing
+the active set is a prefix in increasing order of first included cut.
+To the right it is a prefix in decreasing order of last included cut.
+Ties in either discrete order may be broken arbitrarily.
+
+Use independent fair signs. In each order delete the coefficients
+$c_i<D^{-8}$ for the scalar test alone. Require all partial sums of
+the remaining signed coefficients to be nonpositive. Both events are
+decreasing functions of the same signs, so their joint probability is
+at least the product of the two probabilities. Indeed, condition on
+the last sign and use induction on the number of signs. If the
+conditional probabilities are $a_\pm,b_\pm$, the correction to the
+product of their averages is $(a_--a_+)(b_--b_+)/4\ge0$.
+By \cref{lem:survival} the joint probability is at least $D^{-1000}$.
+The omitted terms in a prefix of length $r$ cost at most $rD^{-8}$.
+
+For a coordinate sum $Z$ on a full prefix of length $r\ge1$,
+$\E e^{\lambda Z}\le e^{r\lambda^2/2}$ by
+$\cosh u\le e^{u^2/2}$, which follows by comparing power series.
+The exponential bound with $\lambda=A\sqrt{\ell/r}$ for $Z$ and
+$-Z$ gives
+$\Pr\{|Z|>A\sqrt{r\ell}\}\le2D^{-A^2/2}$.
+The probability of any such failure in the two orders is at most
+\[
+ 4mdD^{-1152}\le D^{-1146}<D^{-1000}.
+\]
+Subtract this unconditional bound from the joint scalar success
+probability. Some signing passes all tests, and an empty active set
+has sum zero.
+\end{proof}
+
+The dependence on $r$ in \eqref{eq:cross} is important. A cut may see
+a single interval from each of many large crossing families. The sum
+of the sizes of those families need not be bounded by the overlap.
+
+\subsection{The choice of direction}
+
+Put $s=\log_2D$, $p=2s$ and $\Phi(x)=\tfrac12\np{x}^2$. We collect
+the smoothness estimates with their constants. They also hold when
+$p=2$ provided $d^{2/p}\le2$.
+\begin{lemma}\label{lem:smooth}
+If $p\ge2$ and $d^{2/p}\le2$, then
+\begin{align}
+ \noo{\nabla\Phi(x)}&\le2\n{x},\label{eq:grad}\\
+ \noo{\nabla\Phi(y)-\nabla\Phi(x)}&\le2(p-1)\n{y-x},\label{eq:lip}\\
+ \Phi(x+z)&\le\Phi(x)+\ip{\nabla\Phi(x)}{z}
+                  +(p-1)\n{z}^2.\label{eq:taylor}
+\end{align}
+\end{lemma}
+\begin{proof}
+The gradient vanishes at zero. Elsewhere it equals
+$\np{x}^{2-p}(|x_i|^{p-2}x_i)_i$ and has dual $\ell_{p/(p-1)}$
+norm $\np{x}$. H\"older's inequality gives \eqref{eq:grad}.
+The Hessian is positive semidefinite by convexity. For $p>2$,
+differentiating and dropping a nonpositive rank-one term gives
+\[
+ z^{\mathsf T}\nabla^2\Phi(x)z
+ \le(p-1)\np{x}^{2-p}\sum_i|x_i|^{p-2}z_i^2
+ \le(p-1)\np{z}^2\le2(p-1)\n{z}^2.
+\]
+The middle inequality is H\"older's, with exponents $p/(p-2)$ and
+$p/2$. For $p=2$ the Hessian is the identity. Cauchy--Schwarz for
+this quadratic form bounds the mixed form on $y,z$ by
+$2(p-1)\n{y}\n{z}$ in absolute value. Integrate on a segment and
+take the supremum over $\n{z}\le1$ to obtain \eqref{eq:lip}.
+The gradient is continuous at zero, so we may split a segment there.
+A second integration gives \eqref{eq:taylor}.
+\end{proof}
+
+\subsection{Making the older contributions constant}
+
+Suppose we split the cut chain at a pivot and assign all intervals
+containing it to one node. We can sign them by \cref{lem:crossing}.
+At a later node, the natural direction for the next signing is the
+gradient of $\Phi$ at the sum already present. There is a difficulty
+with this prescription. The earlier sum can vary across the node,
+whereas the crossing lemma takes a single direction. We arrange that
+only the most recent levels can cause such variation.
+
+Start at depth zero with the entire chain. At each node choose a pivot
+cut, assign all still unassigned intervals containing it, and recurse
+on the two strict sides, omitting empty segments. Each unassigned
+interval lies wholly in one child. Every pivot is removed, so the
+tree is finite. For any fixed cut only its path from the root to its
+own pivot can contribute.
+
+Group consecutive depths into epochs of length
+\[
+ H=\lceil\log_2(2w+1)\rceil .
+\]
+At the start of each epoch, in each surviving segment mark every
+internal edge between consecutive cuts across which membership in
+some already assigned interval changes. Such an interval contains
+an ancestor pivot outside the segment. Its intersection with the
+segment is a prefix or suffix, possibly the entire segment. It
+therefore contains an extreme cut and contributes at most one internal
+edge. At most $w$ intervals cover each extreme cut, so there are at
+most $2w$ marks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=0.91cm,font=\small]
+ \tikzset{branch/.style={draw=ink!30,line width=.6pt},
+          chain/.style={draw=ink,line width=.75pt}}
+ \foreach \a/\b/\c in {8/3.5/2,8/14.5/2,5/2/1,5/6.5/1,
+ 15/11.5/1,15/18/1,2/.5/0,2/3.5/0,6/7/0,12/10/0,12/13.5/0,
+ 18/16.5/0,18/19.5/0}
+    \draw[branch] (\a,{\c+.9})--(\b,{\c+.12});
+ \foreach \y/\a/\b in {3/0/20,2/0/7,2/9/20,1/0/4,1/6/7,
+ 1/9/14,1/16/20,0/0/1,0/3/4,0/9/11,0/13/14,0/16/17,0/19/20}{
+    \draw[chain] (\a,\y)--(\b,\y);
+    \foreach \i in {\a,...,\b} \fill[ink] (\i,\y) circle (1.4pt);
+ }
+ \fill[ink] (7,0) circle (1.4pt);
+ \foreach \y/\x in {3/1.5,3/4.5,3/7.5,3/11.5,3/14.5,3/17.5,
+ 2/1.5,2/4.5,2/11.5,2/14.5,2/17.5,1/1.5,1/11.5,1/17.5}
+    \draw[rust,line width=1.45pt] (\x,{\y-.14})--(\x,{\y+.14});
+ \foreach \y/\x in {3/8,2/5,2/15,1/2,1/6,1/12,1/18}
+    \draw[lake,fill=white,line width=1.15pt] (\x,\y) circle (3pt);
+ \foreach \y/\a/\b in {3/0/6,2/1/3,1/2/1,0/3/0}{
+   \node[anchor=east] at (-.6,\y) {$\a$};
+   \node[anchor=west] at (20.65,\y) {$\b$};
+ }
+ \node[anchor=east,font=\footnotesize] at (-.45,3.55) {Level};
+ \node[anchor=west,font=\footnotesize] at (20.45,3.55) {Max.\ marks};
+\end{tikzpicture}
+\caption{One epoch with $w=3$ and $H=3$. Vertical strokes mark inherited
+changes of membership. Circles indicate the pivots removed before the
+next level. The right column counts marks in the most heavily marked
+segment. After three levels every inherited interval is constant on
+each remaining segment.}\label{fig:marks}
+\end{figure}
+
+Carry just these marks down for the duration of the epoch.
+Whenever a node has marks, use the right endpoint of a median marked
+edge as pivot. A child inherits only marks internal to its own segment,
+at most half the parent's marks. If none remain, any pivot will do.
+Defer new marks until the next epoch. Since $2^H>2w$, after $H$
+levels no inherited mark survives (\cref{fig:marks}). Thus every
+interval assigned before the epoch has constant membership on each
+surviving descendant segment.
+
+Process nodes by increasing depth. At depth $j=eH+q$, $0\le q<H$,
+let $x_0$ be the signed contribution from depths $i<(e-1)H$, that is, from
+epochs $0,\ldots,e-2$.
+Use zero for $e<2$. By the marking rule in epoch $e-1$, $x_0$
+is constant on the node. Use the direction
+\[
+ g=\begin{cases}
+    \nabla\Phi(x_0)/\noo{\nabla\Phi(x_0)},&x_0\ne0,\\
+    0,&x_0=0 .
+   \end{cases}
+\]
+All intervals assigned here contain the pivot, so there are at most
+$w$ of them. For \emph{every fixed inherited direction} $g$, the
+finite set of node signings satisfying \eqref{eq:cross} is nonempty,
+by \cref{lem:crossing}. At an empty node it consists of the empty
+signing. Choose the lexicographically first acceptable signing in
+index order and continue. This works for every earlier history.
+There is no union bound over the $M$ intervals, the nodes, or the
+continuum of possible directions.
+
+\subsection{Summation along one path}
+
+\begin{proof}[Completion of the proof of Theorem \textup{(I)}]
+Fix a cut $t$ after all signs have been chosen. At depth $j$ on its
+path let $r_j$ be the number of intervals assigned there and active
+at $t$, and let $Y_j$ be their signed sum. Set
+\[
+ B_j=48\sqrt{r_j\ell},\qquad
+ \sum_j r_j\le w,\qquad \sum_j B_j^2\le48^2w\ell .
+\]
+Set $B_i=0$ for $i<0$ and beyond the path. Just before this node the
+sum at $t$ is $x=\sum_{i<j}Y_i$. We have $\n{x_0}\le w$ and
+\[
+ \n{x-x_0}\le\sum_{j-2H\le i<j}B_i,
+\]
+since the omitted terms come only from the current and preceding
+epochs. By \eqref{eq:cross} and \eqref{eq:grad},
+$\ip{\nabla\Phi(x_0)}{Y_j}\le2w r_jD^{-8}$. Replacing this gradient
+by $\nabla\Phi(x)$ using \eqref{eq:lip}, and applying \eqref{eq:taylor},
+gives
+\begin{equation}\label{eq:step}
+ \Phi(x+Y_j)-\Phi(x)\le 2w r_jD^{-8}
+ +(p-1)\left(B_j^2+2B_j\sum_{j-2H\le i<j}B_i\right).
+\end{equation}
+For each lag $h$, $\sum_jB_jB_{j-h}\le\sum_jB_j^2$ by
+Cauchy--Schwarz. Telescoping and using $\n{z}^2\le2\Phi(z)$ gives
+\begin{align*}
+ \left\|\sum_jY_j\right\|_\infty^2
+ &\le 4w^2D^{-8}+2(p-1)(1+4H)\,48^2 w\ell\\
+ &\le 400^2 w\ell^3 .
+\end{align*}
+Indeed $s\ge2$, $H\le s+1\le3s/2$ and $p=2s$, so the second
+term is at most $26\cdot48^2w\ell^3/(\log 2)^2$, while the first
+is at most $4w$. This holds at every cut for the same signing.
+\end{proof}
+
+\section{Scheduling arbitrary multiplicities}\label{sec:schedule}
+
+We next convert a nonnegative combination of a few vectors into
+an ordered list of copies. Even if the combination sums to zero,
+we shall eventually round its coefficients down. The resulting
+endpoint can be large, so we track a line segment.
+
+\begin{lemma}[Scheduling lemma]\label{lem:schedule}
+Let $1\le k\le d+1$, let $u_1,\ldots,u_k\in\cube$, and let
+$m_1,\ldots,m_k$ be positive integers. Set $W=\sum_i m_i u_i$
+and $D=\powtwo{2+d+k}$. The copies can be assigned distinct times
+in $(0,1)$ such that, if $A_i(t)$ counts copies of type $i$ used
+by time $t$, then for all $0\le t\le1$,
+\begin{equation}\label{eq:quota}
+ |A_i(t)-tm_i|\le1 \quad(1\le i\le k),\qquad
+ \left\|\sum_i A_i(t)u_i-tW\right\|_\infty
+ \le C\sqrt k\,(\log D)^{3/2}.
+\end{equation}
+\end{lemma}
+
+The parameter $t$ need not equal the fraction of copies used. The
+freedom to choose it separately is useful when one multiplicity is
+much larger than all others.
+
+\begin{example}[Individual quotas at a vertex]
+For $h\ge1$ take $2h$ columns in dimension $2h-1$. The first row
+has $h$ entries $1$ followed by $h$ entries $-1$. The other rows are
+\[
+ e_1-e_j\quad(2\le j\le h),\qquad
+ e_{h+1}-e_j\quad(h+2\le j\le2h),
+\]
+where $e_j$ are the standard basis vectors in $\R^{2h}$.
+The differences force a kernel vector to be constant on each half,
+and the first row equates the constants. Hence the uniform probability
+vector is the unique normalized nonnegative dependence, in particular
+a vertex. Give each column one copy. Placing the first half before
+time $1/2$ and the second half afterwards meets every individual
+quota, yet the first coordinate of the error at $1/2$ equals $h$.
+\end{example}
+
+\begin{proof}[Proof of \cref{lem:schedule}]
+Call copy $j$ of type $i$ an event with period
+$[(j-1)/m_i,j/m_i]$. Its ideal cumulative mass at time $t$ is
+\[
+ f_{ij}(t)=\min\{1,\max\{0,m_it-j+1\}\}.
+\]
+For each $i$ these functions sum to $tm_i$. Put $L=D^2$. Give
+every event $L$ candidate times, one in the interior of each of the
+$L$ equal parts of its period. All candidates can be made distinct,
+since each choice excludes only finitely many points.
+
+Initially place mass $1/L$ at each candidate. The cumulative mass
+of one event differs from $f_{ij}$ by at most $1/L$. For any $i$
+at most one period is in progress at a given time, and outside that
+period the corresponding masses are exact. Thus the initial vector
+error from $tW$ is at most $k/L$.
+
+Suppose each event has $q$ surviving candidates of mass $1/q$ each.
+Pair adjacent candidates in their current order within each event.
+For a pair $a<b$, keep one candidate and double its mass. Keeping $a$
+or $b$ changes the cumulative vector sum by
+\[
+ +q^{-1}u_i\one_{[a,b)}(t)\qquad\text{or}\qquad
+ -q^{-1}u_i\one_{[a,b)}(t),
+\]
+respectively. For one type the intervals $[a,b)$ are disjoint, both
+within a period and across periods. Even if there are millions of
+pairs of one type, at most one can affect a given cut. The overlap
+in the entire round is therefore at most $k$.
+
+Use \eqref{eq:I} with $w=k$ for all pairs in the round. The change
+has maximum norm at most $400q^{-1}\sqrt k\,(\log D)^{3/2}$ at
+every time. The sum of $1/q$ for $q=L,L/2,\ldots,2$ is $1-1/L$.
+Including the initial error gives the vector estimate in
+\eqref{eq:quota}. One interior time remains in each period, which
+gives the individual estimates, including at shared period endpoints.
+\end{proof}
+
+\section{From real vectors to a bounded number of packets}\label{sec:reduce}
+
+A packet will mean a consecutive string of steps, stored in its
+given order and represented by its actual sum. The main task is to
+obtain few packets whose totals lie in the cube and whose internal
+partial sums are small. Individual packets may contain arbitrarily
+many steps. We first isolate the geometric fact which permits this.
+
+\subsection{Last visits to unit cells}
+
+\begin{lemma}\label{lem:packets}
+Suppose $P_0=0,P_1,\ldots,P_m$ lie in $[-b,b]^d$, where $b$ is
+a positive integer, and $\n{P_i-P_{i-1}}\le1$. Suppose also that
+\[
+ P_i=t_iW+e_i,\qquad 0=t_0<t_1<\cdots<t_m\le1,\qquad \n{e_i}\le R .
+\]
+The steps can be partitioned into at most $2(2b+1)^d$ consecutive
+packets with totals in $\cube$. Every packet has internal prefix
+norm at most $1+2R$.
+\end{lemma}
+
+\begin{proof}
+Use the coordinatewise floor $\lfloor P_i\rfloor$ to label the
+half-open unit cell of $P_i$. Start at $r=0$. While $r<m$ let $s$
+be the last index in $[r,m]$ with the same cell as $r$. If $s>r$,
+emit steps $r+1,\ldots,s$ as a return packet. If $s=m$, stop.
+Otherwise emit step $s+1$ as a singleton and continue from $r=s+1$.
+When $s=r$ only the singleton is emitted. This partitions the steps.
+No starting cell can recur after its last visit, and there are at
+most $(2b+1)^d$ such cells.
+
+As illustrated in \cref{fig:packet}, a return packet has $\n{P_s-P_r}<1$. Thus even if $\n{W}$ is large,
+$(t_s-t_r)\n{W}<1+2R$. For a sharper estimate inside this packet,
+take $r\le i\le s$ and set $\lambda=(t_i-t_r)/(t_s-t_r)$. The linear
+drift cancels exactly in the identity
+\begin{equation}\label{eq:chord}
+ P_i-P_r=\lambda(P_s-P_r)+e_i-(1-\lambda)e_r-\lambda e_s .
+\end{equation}
+The two endpoint errors form a convex combination, giving the bound
+$1+2R$. The singleton case follows from the step bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=1.75cm,y=1.75cm]
+  \fill[lake!10] (0,0) rectangle (1,1);
+  \fill[ink!9] (1,0) rectangle (2,1);
+  \draw[step=1,ink!28,thin] (0,0) grid (3,2);
+  \coordinate (a) at (.25,.22);
+  \coordinate (b) at (.12,1.08);
+  \coordinate (c) at (.80,1.86);
+  \coordinate (d) at (1.55,1.55);
+  \coordinate (e) at (1.43,.94);
+  \coordinate (f) at (.73,.51);
+  \coordinate (g) at (1.62,.27);
+  \coordinate (h) at (2.4,.36);
+  \coordinate (i) at (2.45,1.15);
+  \coordinate (j) at (1.77,.79);
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f}
+    \draw[lake,thick,->,shorten >=1.5pt] (\u)--(\v);
+  \draw[rust,thick,->,shorten >=1.5pt] (f)--(g);
+  \foreach \u/\v in {g/h,h/i,i/j}
+    \draw[ink,thick,->,shorten >=1.5pt] (\u)--(\v);
+  \foreach \u in {a,b,c,d,e,f} \fill[lake] (\u) circle (1.65pt);
+  \foreach \u in {g,h,i,j} \fill[ink] (\u) circle (1.65pt);
+  \node[above right,inner sep=2pt] at (a) {$P_r$};
+  \node[above left,inner sep=2pt] at (f) {$P_s$};
+  \node[below,inner sep=2pt] at (g) {$P_{s+1}$};
+  \node[below,inner sep=3pt] at (j) {$P_m$};
+ \end{scope}
+ \begin{scope}[xshift=6.35cm,yshift=1.9cm,x=.69cm]
+  \node[anchor=west] at (-.15,.92) {Steps in their original order};
+  \draw[lake,line width=1.35pt] (0,0)--(5,0);
+  \draw[rust,line width=1.35pt] (5,0)--(6,0);
+  \draw[ink,line width=1.35pt] (6,0)--(9,0);
+  \foreach \x in {0,...,9} \fill[ink] (\x,0) circle (1.6pt);
+  \foreach \x/\v in {0/r,5/s,6/{s+1},9/m}
+    \node[above,inner sep=3pt] at (\x,0) {$\v$};
+  \foreach \x/\y/\c in {0/5/lake,5/6/rust,6/9/ink}
+    \draw[\c] ({\x+.07},-.15)--({\x+.07},-.27)--({\y-.07},-.27)--({\y-.07},-.15);
+  \node[lake] at (2.5,-.56) {return};
+  \node[ink] at (7.5,-.56) {return};
+  \draw[rust] (5.5,-.27)--(5.5,-.79);
+  \node[rust] at (5.5,-1.04) {singleton};
+ \end{scope}
+\end{tikzpicture}
+\caption{Cutting a path at last visits. The walk leaves the cell of
+$P_r$ and returns for the last time at $P_s$. The next step stands
+alone. A new packet begins at $P_{s+1}$ and ends at $P_m$.
+The first packet contributes $P_s-P_r$, even though its endpoints
+have the same cell label.}\label{fig:packet}
+\end{figure}
+
+\subsection{Exact means and sparse dependencies}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Partition $\cube$ into $(2d^2)^d$ boxes of side $d^{-2}$, assigning
+boundary points consistently. Index the nonempty classes by
+$i=1,\ldots,K$. Let $M_i$ be the class size and $u_i$ its arithmetic
+mean. Then
+\begin{equation}\label{eq:means}
+ \sum_i M_i u_i=0,\qquad \n{v-u_i}\le d^{-2}
+ \quad\text{for every member }v\text{ of class }i .
+\end{equation}
+In each class the centered vectors $v-u_i$ sum to zero. Order the
+class by \cref{sec:float} so that their prefixes have norm at most
+$2/d$. Every consecutive segment in this order has centered sum of
+norm at most $4/d$. This permits a class to be used in several
+different dependencies.
+
+\medskip\noindent\emph{Decomposing the counts.}
+Write $M=(M_i)_{i=1}^K$. We claim that
+\begin{equation}\label{eq:decomp}
+ M=\sum_{j=1}^{J}x^{(j)},\quad J\le K,\quad
+ x^{(j)}\ge0,\quad
+ |\operatorname{supp}x^{(j)}|\le d+1,\quad
+ \sum_i x_i^{(j)}u_i=0 .
+\end{equation}
+Start with remaining counts $y=M$. If $y\ne0$, normalize $y$ by
+its coordinate sum to obtain probability weights with barycenter
+zero. While the augmented columns $(1,u_i)$ on their positive
+support are dependent, move the weights along a nonzero dependence
+until the first positive weight vanishes. The dependence has both
+signs because its entries sum to zero. This maintains nonnegativity,
+mass and barycenter, and strictly reduces the support. The final
+probability vector $z$ has independent support of size at most $d+1$.
+Record $x=\lambda z$, where $\lambda=\min_{z_i>0}y_i/z_i$, and
+replace $y$ by $y-x$. The remainder is nonnegative, has zero
+weighted sum and has lost at least one positive entry. Iterating
+proves \eqref{eq:decomp} over the reals.
+
+\medskip\noindent\emph{Allocating actual vectors.}
+For dependency $j$ take $n_i^{(j)}=\lfloor x_i^{(j)}\rfloor$
+members of each class, always using its next unused segment.
+This is possible since $\sum_j n_i^{(j)}\le M_i$ for every $i$.
+The total number left over is
+\[
+ \sum_{i,j}\bigl(x_i^{(j)}-n_i^{(j)}\bigr)\le K(d+1),
+\]
+as each fractional part is less than one and there are at most
+$K(d+1)$ incidences. Keep all leftover vectors as singletons.
+For the mean-vector total of an allocation we have
+\[
+ W_j=\sum_i n_i^{(j)}u_i
+     =-\sum_i\bigl(x_i^{(j)}-n_i^{(j)}\bigr)u_i,\qquad
+ \n{W_j}\le d+1.
+\]
+This total can differ from the sum of the actual vectors allocated.
+
+\medskip\noindent\emph{Tracking and cutting.}
+Skip empty allocations. For each other allocation apply
+\cref{lem:schedule} to the types with positive integer counts.
+Fill successive occurrences of a type from its allocated segment in
+class order. At each time the difference between the actual sum
+$P(t)$ and the scheduled sum of means consists of at most $d+1$
+centered segments, each of norm at most $4/d$. Thus
+\begin{equation}\label{eq:track}
+ P(t)=tW_j+e(t),\qquad
+ \n{e(t)}\le C\rad+\frac{4(d+1)}d=:R .
+\end{equation}
+There is no factor $K$ in this error. For counting cells we use
+the individual quotas instead. They give
+\[
+ \n{P(t)}\le (d+1)+(d+1)+4(d+1)/d\le12d,
+\]
+where the first two terms bound the drift and the count error.
+Take the event times and time zero in \eqref{eq:track}. By
+\cref{lem:packets}, each allocation yields at most $2(24d+1)^d$
+packets of internal radius at most $1+2R$.
+
+\medskip\noindent\emph{Ordering the packet totals.}
+Replace each packet by its actual total and include the leftover
+singletons. The resulting list lies in $\cube$ and sums exactly to
+zero, since the packets and singletons partition the original indices.
+Its length satisfies
+\begin{equation}\label{eq:length}
+ T\le (2d^2)^d\bigl(2(24d+1)^d+d+1\bigr)\le3(50d^3)^d .
+\end{equation}
+Although $T$ can be exponential in $d$, we have
+$\log(T+1)=O(d\log(ed))$, and hence
+\[
+ F_d(T)=O\!\left(\sqrt{d\log(ed)}\,\log(ed)\right)
+       =O\!\left(\rad\right).
+\]
+Order the compressed list using \cref{lem:finite}. Expand each packet
+in its stored order. Every prefix consists of a compressed prefix
+and at most one unfinished packet. Its norm is bounded by
+$CF_d(T)+1+2R$, proving \eqref{eq:main}.
+\end{proof}
+
+\section{Sign vectors and prescribed orders}\label{sec:signs}
+
+\subsection{A lower bound in every dimension}
+
+For a power of two $m$ let $H_m$ be the Sylvester matrix, defined by
+\[
+ H_1=(1),\qquad
+ H_{2m}=\begin{pmatrix}H_m&H_m\\ H_m&-H_m\end{pmatrix}.
+\]
+Induction gives $H_m^{\mathsf T}H_m=mI$ and an all-ones first row.
+Take the largest power of two $m\le d+1$, so $m\ge2$. Delete the
+first row. The remaining $m-1$ rows sum to zero individually by
+orthogonality, and the column Gram matrix is $mI-\one\one^{\mathsf T}$
+with $\one$ the all-ones column. Thus every sum of $k$ columns
+has squared Euclidean norm $k(m-k)$. At $k=m/2$ every order reaches
+maximum norm at least
+\[
+ \frac{m}{2\sqrt{m-1}}\ \ge\ \frac{\sqrt{d+1}}{2\sqrt2}.
+\]
+Repeat any retained row until there are $d$ rows. This preserves the
+zero sum and every maximum norm, giving the claimed lower bound with
+entries in $\{-1,1\}$.
+
+The distinction between signing and reordering is visible even for
+one family. For $d$ a power of two, let $h_1,\ldots,h_d$ be the
+columns of $H_d$. The prescribed list
+$(h_1,\ldots,h_d,-h_1,\ldots,-h_d)$ has, for every signing,
+Euclidean norm $d$ at the midpoint, hence maximum norm at least
+$\sqrt d$. Placing antipodes consecutively gives unsigned radius one.
+This comparison for an individual list leaves open the converse
+question for the two suprema in \cite[\S7]{Bar}.
+
+\subsection{Open pairs}
+
+\begin{corollary}\label{cor:pairs}
+In a prescribed list of cube vectors, partition the indices into
+pairs of equal or opposite vectors and singletons. A pair is open
+after its first index until its second index is read. A singleton
+stays open from its occurrence to the end. If at most $w\ge1$ are
+open at any cut, one signing has all prefix norms at most
+$C\sqrt w\,\log^{3/2}(2+d+w)$.
+\end{corollary}
+
+\begin{proof}
+Give the interval of each pair the vector at its first index and
+each singleton interval its own vector. Apply \eqref{eq:I}. Use the
+interval sign at the first index and choose the second sign to cancel
+the first contribution, with either sign allowed for zero. Each
+signed prefix now equals the active interval sum.
+\end{proof}
+
+For a word on $k$ types up to sign, pairing successive occurrences
+within each type gives $w\le k$, with no bound needed on the gaps.
+For a general word the overlap can be as large as its length, as a
+list of distinct positive scalars shows. Pairing $u$ with $u+v$
+instead leaves a signed residual $\pm v$ after the pair closes.
+The preceding argument supplies no bound on the accumulated residuals.
+The use of freely chosen orders within classes and among packets in
+\cref{sec:reduce} also prevents its direct application to $\Ed$.
+
+\begin{corollary}\label{cor:weighted}
+Set aside any $T$ exceptional indices. On the remaining subsequence
+take pairs and singletons as in \cref{cor:pairs}, with intervals
+$I_i$ and vectors $u_i$ at their first indices. For $0<\alpha<2$ put
+\[
+ L=\max\left\{1,\ \max_t\sum_{i:\,t\in I_i}\n{u_i}^{\alpha}\right\}.
+\]
+There is a signing of the original list with all prefix norms at most
+\[
+ C_\alpha\sqrt L\,\log^{3/2}(2+d+L)+CF_d(T),
+\]
+where the last term may be omitted for $T=0$.
+\end{corollary}
+
+\begin{proof}
+Drop zero vectors and group the intervals by
+$2^{-j-1}<\n{u_i}\le2^{-j}$, $j\ge0$. Group $j$ has overlap at
+most $2^{\alpha(j+1)}L$. Scale its vectors by $2^j$ and apply
+\cref{cor:pairs}. After rescaling, the sum of the bounds is at most
+\[
+ C\sqrt L\sum_{j\ge0}2^{-(1-\alpha/2)j}
+       \bigl(\log(2+d+L)+j\bigr)^{3/2}
+ \le C_\alpha\sqrt L\,\log^{3/2}(2+d+L).
+\]
+Apply \cref{lem:finite} separately to the exceptions. Every prefix
+restricts to a prefix of each subsequence.
+\end{proof}
+
+\paragraph{Scope of the finite checks.}
+The accompanying program checks the coupling table, scalar block
+counts, two-order inequalities, selected potential estimates, and
+examples of both scheduling constructions. It follows indexed
+rational and quadratic-irrational inputs through clustering,
+allocation, cutting and expansion. It finds small outer orders by
+subset dynamic programming. The continuous stationary law, probability
+bounds uniform in the parameters, and conclusions for arbitrary real
+families follow from the proofs above. No computation is needed for
+the theorems.
+
+\appendix
+\section{A second proof of the scheduling lemma}\label{sec:alternative}
+
+Here is a way to avoid the global interval theorem. It uses the
+particular structure of the periods in \cref{lem:schedule}.
+We group types by multiplicity. A fine time window can contain jumps
+from many earlier groups, but by separating candidate times in
+advance we ensure that at most one sufficiently slow jump occurs
+there. This allows us to choose directions window by window.
+
+Throughout this appendix reset $D=\powtwo{d+1}$, $s=\log_2D$,
+$L=D^2$ and $p=2s$. We have $k\le D$, and \cref{lem:smooth} applies
+also for $d=1$, when $p=2$. The smaller choice of $D$ suffices for
+\eqref{eq:quota} with an absolute constant.
+
+\subsection{A local directional estimate}
+
+We first sign $N\le D^4$ half-open intervals with cube vectors for
+a fixed direction $\noo{g}\le1$. We claim that at every time their
+signed active sum $Y$ can be made to satisfy
+\begin{equation}\label{eq:local}
+ \n{Y}\le C\sqrt{N\log D},\qquad \ip{g}{Y}\le ND^{-8}.
+\end{equation}
+Here a bound in terms of the whole family suffices. Discard empty
+intervals and split at a median of the midpoints. The intervals
+containing that point form a crossing group. Recurse on the two
+families strictly to either side, each of size at most half the
+current size. At any time only one branch contributes. Thus a bound
+$C\sqrt{r\log D}$ per crossing group of size $r$ sums geometrically,
+and allowances $rD^{-8}$ sum to at most $ND^{-8}$ by disjointness
+of the groups.
+
+In one crossing group, reorient the vectors so their projections
+$c_i$ on $g$ are nonnegative. Use the two orders of
+\cref{lem:crossing}. Divide $(D^{-8},1]$ into $8s$ classes
+$(a/2,a]$, where $a=2^{-j}$ for $0\le j<8s$. For a nonempty class
+of size $q$, force the first $\lceil4\sqrt q\rceil$ members of
+\emph{each} restricted order to have sign $-1$, taking the whole
+class if necessary. Use the union of the two forced sets. All
+remaining signs, including those for $c_i\le D^{-8}$, are independent
+and fair.
+
+In either restricted order the free signed scalar sum has variance
+at most $qa^2$. The maximal inequality proved in \cref{lem:survival}
+bounds the probability of an absolute free partial sum exceeding
+$2a\sqrt q$ by $1/4$. With probability at least $1/2$ both orders
+pass. Each prefix containing a free term then has at least
+$\lceil4\sqrt q\rceil$ forced terms of magnitude at least $a/2$
+before its first free term, so the projection is nonpositive.
+Prefixes of forced terms alone have this property as well.
+Independence between classes gives simultaneous success with
+probability at least $2^{-8s}=D^{-8}$.
+
+At most $10\sum\sqrt q\le10\sqrt{8sr}$ terms are forced, with
+the sum taken over nonempty classes. For the free terms, the
+exponential estimate in \cref{lem:crossing} bounds the probability
+of any coordinate exceeding $8\sqrt{r\log D}$ in absolute value
+on either order by $4drD^{-32}<D^{-8}$. Thus some signing meets
+both requirements, allowing $rD^{-8}$ for the small projections.
+This proves \eqref{eq:local}.
+
+\subsection{Rounding one window}
+
+Consider $1\le m\le2D$ events with respective vectors $u_i$,
+periods $[a_i,b_i]$ of positive length and $L$ distinct candidates
+per event, one in the interior of each equal subdivision. Write
+\[
+ f_i(t)=\min\{1,\max\{0,(t-a_i)/(b_i-a_i)\}\}.
+\]
+For any fixed $\noo{g}\le1$ we can choose a candidate $\tau_i$ per
+event so the resulting error
+$Y(t)=\sum_i u_i(\one_{\{\tau_i\le t\}}-f_i(t))$ satisfies, for all $t$,
+\begin{equation}\label{eq:window}
+ \n{Y(t)}\le C\sqrt{m\log D},\qquad
+ \ip{g}{Y(t)}\le 2m/D^2 .
+\end{equation}
+Indeed, start with uniform mass on the candidates as before.
+The initial error is at most $m/L$ in both estimates. At a round
+with $q$ surviving candidates per event, pair within each event
+and retain one of each pair with double mass. Apply \eqref{eq:local}
+to the $mq/2\le D^3$ resulting intervals, with the same direction
+throughout. After division by $q$, the norm cost is at most
+$C\sqrt{m\log D/q}$ and the scalar cost is at most $mD^{-8}/2$.
+There are $2s$ rounds, $\sum_{j=1}^{2s}2^{-j/2}\le1/(\sqrt2-1)$
+and $sD^{-8}\le D^{-2}$. This gives \eqref{eq:window}.
+
+\subsection{Separating the slower jumps}
+
+Put type $i$ in bin $b$ if $2^b\le m_i<2^{b+1}$. Let $k_b$ denote
+the number of types there and put $h_b=2^{-b}$. Each period has
+length in $(h_b/2,h_b]$. In each of its $L$ equal parts choose an
+interior candidate of the form
+\begin{equation}\label{eq:slots}
+ \frac{h_b}{8LD}\,z,\qquad z\in\Z,\qquad z\equiv 2i-1\pmod{2D}.
+\end{equation}
+The spacing for one residue is $h_b/(4L)$, less than the part length.
+Types in the same bin have distinct residues. Across bins the
+reduced denominators $2^b8LD$ differ because the numerators are
+odd. Thus every candidate is distinct and all candidates in bins
+$a\le c$ share a grid of step $h_c/(8LD)$.
+
+For bin $b$, assign an event to window $q$ if its period begins in
+$[qh_b,(q+1)h_b)$, where $0\le q<2^b$. At most two periods per
+type start there. Each window therefore contains at most
+$2k_b\le2D$ events. Its error vanishes outside $[qh_b,(q+2)h_b)$,
+so at most two windows of a bin contribute at a time. Summing the
+ramps of type $i$ again gives $tm_i$.
+
+\subsection{Accumulating the errors}
+
+Process nonempty bins in increasing order. Write $X_b(t)$ for the
+total error of earlier bins and $Y_b(t)$ for the error of bin $b$.
+In a window starting at $t_0=qh_b$ use \eqref{eq:window} with
+$g=\nabla\Phi(X_b(t_0))/\noo{\nabla\Phi(X_b(t_0))}$, taking zero
+when the denominator vanishes. All these directions depend only on
+completed bins. Set $B_b=C\sqrt{k_b\log D}$ with $C$ large enough
+to bound each window error and the combined bin error, and to ensure
+$B_b\ge1$ for nonempty bins. Set $B_a=0$ for $a<0$ and for empty bins.
+
+Let $H=\log_2(32LD)=5+3s$. On the support of this window,
+\begin{equation}\label{eq:lag}
+ \n{X_b(t)-X_b(t_0)}\le 2+2\sum_{b-H<a<b} B_a .
+\end{equation}
+Indeed, the bins $a\le b-H$, if present, share a grid with spacing
+$2^Hh_b/(8LD)=4h_b$ by \eqref{eq:slots}. All their chosen times
+are distinct. There is at most one such jump in a window of length
+$2h_b$, and their combined linear drift there is at most
+$2h_b D\,2^{b-H+1}=1/(8L)\le1$. Each remaining earlier bin
+contributes the difference of two errors bounded by $B_a$.
+
+Each event is placed inside its period, so the individual quotas
+give $\n{X_b(t_0)}\le k\le D$. For the window error $Y_{bq}(t)$
+we obtain from \eqref{eq:grad} and \eqref{eq:window}
+\[
+ \ip{\nabla\Phi(X_b(t_0))}{Y_{bq}(t)}
+ \le 2D\cdot4k_b/D^2=8k_b/D .
+\]
+By \eqref{eq:lip} and \eqref{eq:lag}, replacing the gradient by the
+one at $X_b(t)$ costs at most
+$4(p-1)B_b(1+\sum_{b-H<a<b}B_a)$.
+Sum over the at most two active windows and apply \eqref{eq:taylor}
+once to their combined increment. Suppressing $t$ gives
+\[
+ \Phi(X_b+Y_b)-\Phi(X_b)
+ \le \frac{16k_b}{D}
+ +Cp\left(B_b^2+B_b+B_b\sum_{b-H<a<b} B_a\right).
+\]
+The double sum of products is at most $H\sum_bB_b^2$ by
+Cauchy--Schwarz at each lag. Since $\sum_bB_b\le\sum_bB_b^2
+=O(k\log D)$, the final potential is $O(k\log^3 D)$, uniformly
+in time. Taking square roots gives \eqref{eq:quota}, completing
+the second proof. \hfill$\square$
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{Aden}
+I.~Aden-Ali,
+\emph{Optimal online discrepancy minimization in linear time},
+\arxiv{2607.04388} (2026).
+
+\bibitem{AT}
+D.~J. Altschuler and K.~Tikhomirov,
+\emph{Online Beck--Fiala down to logarithmic sparsity},
+\arxiv{2607.14238} (2026).
+
+\bibitem{ABG}
+G.~Ambrus, I.~B\'ar\'any and V.~Grinberg,
+\doi{10.1016/j.laa.2016.02.035}{\emph{Small subset sums}},
+Linear Algebra Appl. \textbf{499} (2016), 66--78.
+
+\bibitem{Ba}
+W.~Banaszczyk,
+\doi{10.1002/rsa.20373}{\emph{On series of signed vectors and their
+rearrangements}}, Random Structures Algorithms \textbf{40} (2012),
+no.~3, 301--316.
+
+\bibitem{BN}
+N.~Bansal and A.~Nikolov,
+\emph{Discrepancy theory: An algorithmic and geometric perspective},
+\arxiv{2608.00140} (2026).
+
+\bibitem{Bar}
+I.~B\'ar\'any,
+\doi{10.1007/978-3-540-85221-6_1}{\emph{On the power of linear dependencies}},
+in \emph{Building Bridges}, Bolyai Soc. Math. Stud. \textbf{19},
+Springer, Berlin, 2008, 31--45.
+
+\bibitem{BG}
+I.~B\'ar\'any and V.~S. Grinberg,
+\doi{10.1016/0024-3795(81)90085-9}{\emph{On some combinatorial questions
+in finite-dimensional spaces}}, Linear Algebra Appl. \textbf{41}
+(1981), 1--9.
+
+\bibitem{Ch}
+S.~Chobanyan,
+\doi{10.1007/978-1-4612-0253-0_1}{\emph{Convergence a.s. of rearranged
+random series in Banach space and associated inequalities}},
+in \emph{Probability in Banach Spaces, 9}, Progr. Probab. \textbf{35},
+Birkh\"auser, Boston, 1994, 3--29.
+
+\bibitem{EW}
+F.~Eisenbrand and R.~Weismantel,
+\doi{10.1145/3340322}{\emph{Proximity results and faster algorithms for
+integer programming using the Steinitz lemma}}, ACM Trans. Algorithms
+\textbf{16} (2020), no.~1, Art.~5, 14~pp.
+
+\bibitem{GS}
+V.~S. Grinberg and S.~V. Sevast'yanov,
+\doi{10.1007/BF01086559}{\emph{Value of the Steinitz constant}},
+Funct. Anal. Appl. \textbf{14} (1980), no.~2, 125--126.
+
+\bibitem{GFL}
+S.~Guo, E.~X. Fang and J.~Lu,
+\emph{Vector balancing via directional total variation},
+\arxiv{2609.11189} (2026).
+
+\bibitem{Hmadi}
+A.~Hmadi,
+\emph{Online balancing of vectors with small coordinates},
+\arxiv{2608.12490} (2026).
+
+\bibitem{Hollom}
+L.~Hollom,
+\emph{Simultaneous Euclidean sign-sequence and Koml\'os bounds},
+\href{https://hexagonmath.org/2612.00337v1}{hexagon:2612.00337v1} (2026).
+
+\bibitem{Kfixed}
+S.~Kintali,
+\href{https://shivakintali.github.io/papers/StrongKomlos.pdf}{\emph{On the
+fixed-order strong Koml\'os conjecture}}, preprint, September 2026.
+
+\bibitem{Kfree}
+S.~Kintali,
+\href{https://shivakintali.github.io/papers/FreelyReorderedKomlos.pdf}{\emph{The
+freely reordered Koml\'os conjecture}}, preprint, December 2026.
+
+\bibitem{Kstrong}
+S.~Kintali,
+\href{https://shivakintali.github.io/papers/FRK42.pdf}{\emph{A 42.75 bound
+for freely reordered Koml\'os discrepancy}}, preprint, December 2026.
+
+\bibitem{Euclid}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026}{\emph{The Euclidean Steinitz--Bergstr\"om theorem}},
+preprint, September 24, 2026.
+
+\end{thebibliography}
+\end{document}

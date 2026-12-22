@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript using the preferred citation below."
+title: "A sublinear Steinitz bound for the real cube"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+abstract: >-
+  Exact finite checks for a length-independent bound on signed sums
+  of vector-valued intervals and its application to zero-sum reordering
+  in the real cube.
+keywords:
+  - Steinitz constant
+  - vector balancing
+  - discrepancy theory
+  - signed series
+preferred-citation:
+  type: unpublished
+  title: "A sublinear Steinitz bound for the real cube"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  notes: "Preprint dated December 22, 2026."
